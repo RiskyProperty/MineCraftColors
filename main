@@ -1,0 +1,80 @@
+//******************************************************************************
+/* Description: This program decodes a user inputted text abbreviation using a set list*/
+//*******************************************************************************
+import java.util.*; // for Scanner and Random
+//4, "c", 6, "e", "a", 2, 3, "b", 1, 9, "d", 5
+// 1 is dark blue
+
+public class MineCraftColors {
+    public static void main(String[] args) {
+        Scanner scnr = new Scanner(System.in);
+        Random rand = new Random();
+        char yesNo = 'Y';
+        Object[] rainbow = {4, "c", 6, "e", "a", 2, 3, "b", 9, "d", 5};
+        Object[] randArr = {4, "c", 6, "e", "a", 2, 3, "b", 9, "d", 5, 7, 8, "f"};
+        Object[] hardToRead = {0, 1};
+        Object[] greyFade = {8, 7, "f"};
+        int arraySize = rainbow.length;
+        System.out.println("Chose Preset: ");
+        System.out.println("a: Rainbow");
+        System.out.println("b: Random");
+        System.out.println("c: Hard to Read");
+        System.out.println("d: Grey Fade");
+        char select = scnr.nextLine().charAt(0);
+        select = Character.toUpperCase(select);
+        while (select != 'A' && select != 'B' && select != 'C' && select != 'D'){ //loops until
+            // valid
+            System.out.println("Please enter a valid option: ");
+            select = scnr.nextLine().charAt(0);
+            select = Character.toUpperCase(select);
+        }
+
+       if(select == 'C'){
+            arraySize = hardToRead.length;
+       } else if (select == 'D'){
+           arraySize = greyFade.length;
+       } else if (select == 'B'){
+           arraySize = randArr.length;
+       }
+
+        while (yesNo != 'N'){
+            System.out.println("Enter Phrase: ");
+            String userString = scnr.nextLine();
+            int lengthString = userString.length();
+
+            int j=0;
+            for(int i = 0; i < lengthString; i++){
+                char test = userString.charAt(i);
+               if(i!=0 && test != ' '){
+                   j=j+1;
+               }
+               if(j==arraySize){
+                   j=0;
+               }
+               if(test != ' '){
+                   if(select == 'B'){ //random
+                       System.out.print("&" + randArr[rand.nextInt(arraySize)] + userString.charAt(i));
+                   } else if(select == 'C') { //hard to read
+                       System.out.print("&" + hardToRead[rand.nextInt(arraySize)] + userString.charAt(i));
+                   } else if (select == 'D'){ //greyFade
+                       System.out.print("&" + greyFade[j] + userString.charAt(i));
+                   } else{ //rainbow
+                       System.out.print("&" + rainbow[j] + userString.charAt(i));
+                   }
+               } else{
+                   System.out.print(" ");
+               }
+            }
+            System.out.println();
+            System.out.println("Do you want to go again? (Y/N)");
+            yesNo = scnr.nextLine().charAt(0);
+            yesNo = Character.toUpperCase(yesNo);
+
+            while (yesNo != 'Y' && yesNo != 'N'){ //loops until valid
+                System.out.println("Please enter a valid response (Y/N): ");
+                yesNo = scnr.nextLine().charAt(0);
+                yesNo = Character.toUpperCase(yesNo);
+            }
+        }
+    }
+}
