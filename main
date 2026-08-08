@@ -66,14 +66,39 @@ public class MineCraftColors {
                }
             }
             System.out.println();
-            System.out.println("Do you want to go again? (Y/N)");
+            System.out.println("Do you want to go again? (Y/N) or Press (C) to change colors");
             yesNo = scnr.nextLine().charAt(0);
             yesNo = Character.toUpperCase(yesNo);
 
-            while (yesNo != 'Y' && yesNo != 'N'){ //loops until valid
-                System.out.println("Please enter a valid response (Y/N): ");
+            while (yesNo != 'Y' && yesNo != 'N' && yesNo != 'C'){ //loops until valid
+                System.out.println("Please enter a valid response (Y/N/C): ");
                 yesNo = scnr.nextLine().charAt(0);
                 yesNo = Character.toUpperCase(yesNo);
+            }
+            if(yesNo == 'C'){
+                System.out.println("Chose Preset: ");
+                System.out.println("a: Rainbow");
+                System.out.println("b: Random");
+                System.out.println("c: Hard to Read");
+                System.out.println("d: Grey Fade");
+                select = scnr.nextLine().charAt(0);
+                select = Character.toUpperCase(select);
+                while (select != 'A' && select != 'B' && select != 'C' && select != 'D'){ //loops until
+                    // valid
+                    System.out.println("Please enter a valid option: ");
+                    select = scnr.nextLine().charAt(0);
+                    select = Character.toUpperCase(select);
+                }
+
+                if(select == 'C'){
+                    arraySize = hardToRead.length;
+                } else if (select == 'D'){
+                    arraySize = greyFade.length;
+                } else if (select == 'B'){
+                    arraySize = randArr.length;
+                } else if (select == 'A'){
+                    arraySize = rainbow.length;
+                }
             }
         }
     }
